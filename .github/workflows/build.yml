@@ -13,6 +13,10 @@ jobs:
       - name: Unzip project
         run: unzip -q VoiceAssistant.zip -d app_src
 
+      - name: Fix build.gradle
+        run: |
+          sed -i 's/isMinifyEnabled/minifyEnabled/g; s/isShrinkResources/shrinkResources/g; s/isDebuggable/debuggable/g' app_src/VoiceAssistant/app/build.gradle
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
