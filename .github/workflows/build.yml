@@ -1,37 +1,23 @@
 name: Build APK
-
 on:
   push:
   workflow_dispatch:
-
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
-      - name: Unzip project
-        run: unzip -q VoiceAssistant.zip -d app_src
-
-      - name: Fix build.gradle
-        run: |
-          sed -i 's/isMinifyEnabled/minifyEnabled/g; s/isShrinkResources/shrinkResources/g; s/isDebuggable/debuggable/g' app_src/VoiceAssistant/app/build.gradle
-
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: 17
-
+          java-version: '17'
       - uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: 8.9
-
-      - name: Build APK
-        run: gradle assembleDebug --no-daemon
-        working-directory: app_src/VoiceAssistant
-
+          gradle-version: '8.7'
+      - run: unzip -q MayedAzkar.zip -d src
+      - run: gradle assembleDebug --no-daemon
+        working-directory: src/MayedAzkar
       - uses: actions/upload-artifact@v4
         with:
-          name: VoiceAssistant-debug-apk
-          path: app_src/VoiceAssistant/app/build/outputs/apk/debug/*.apk
-          if-no-files-found: error
+          name: mayed-azkar-debug-apk
+          path: src/MayedAzkar/app/build/outputs/apk/debug/*.apk
