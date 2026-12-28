@@ -19,5 +19,5 @@ jobs:
         working-directory: src/MayedAzkar
       - uses: actions/upload-artifact@v4
         with:
-          name: mayed-azkar-debug-apk
+          name: muayed-azkar-debug-apk
           path: src/MayedAzkar/app/build/outputs/apk/debug/*.apk
